@@ -1,0 +1,12 @@
+# Артефакты сборки ядерных модулей (если собирать прямо в src/…/port)
+*.o
+*.ko
+*.mod
+*.mod.c
+*.cmd
+.*.cmd
+*.a
+*.symvers
+modules.order
+.tmp_versions/
+.cache.mk

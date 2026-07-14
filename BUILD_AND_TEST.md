@@ -40,14 +40,18 @@ lspci -nn | grep -i 8086
 
 ## 2. Собрать
 
-**KNC / x100:**
+**KNC / x100 (ваша карта):**
 ```bash
-git -C ~/PycharmProjects/mpss-modules checkout linux-6.17-port
-cd ~/PycharmProjects/mpss-modules
+# вариант 1 — из бандла в этой папке (всё в одном месте):
+cd ~/PycharmProjects/mpss-6.17-port/src/knc-x100/port
 make MIC_CARD_ARCH=k1om            # → mic.ko
+
+# вариант 2 — из репозитория с git-историей:
+git -C ~/PycharmProjects/mpss-modules checkout linux-6.17-port
+cd ~/PycharmProjects/mpss-modules && make MIC_CARD_ARCH=k1om
 ```
 
-**KNL / x200:**
+**KNL / x200** (не ваша карта; бандл — `src/knl-x200/port`):
 ```bash
 git -C ~/PycharmProjects/mpss checkout linux-6.17-port
 cd ~/PycharmProjects/mpss/mpss4/mpss-modules
